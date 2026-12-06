@@ -1,25 +1,17 @@
-import React, { useEffect, useState } from 'react'
+import React, { useState } from 'react'
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/swiper-bundle.min.css";
 import "swiper/swiper.min.css";
 import SwiperCore, { Pagination, EffectCoverflow } from "swiper";
 import Carousel from '../components/Carousel';
-import axios from 'axios';
+import { getAirlines } from '../api';
 import { Card } from 'antd';
 import { Link } from 'react-router-dom';
 
 const Home = () => {
-    const [data, setData] = useState([])
+    const [data] = useState(getAirlines)
     SwiperCore.use([EffectCoverflow, Pagination]);
 
-    const getData = async () => {
-        const res = await axios.get("https://api.instantwebtools.net/v1/airlines?page=0&size=10")
-        setData(res.data)
-    }
-
-    useEffect(() => {
-        getData()
-    }, [])
     return (
         <div>
             <div className='carusel'>
@@ -51,10 +43,11 @@ const Home = () => {
                     .slice(0, 3)
                     .map(e => (
                         <Card
+                            key={e.id}
                             title={e.name}
                             hoverable
                             style={{ width: 240 }}
-                            cover={<img alt="example" src={e.logo} />}
+                            cover={<img alt={e.name} src={e.logo} />}
                         >
                             <p>{e.slogan}</p>
                         </Card>
